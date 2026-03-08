@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>تحدي الـ 90% | خطة الإنقاذ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        :root {
+            --bg: #07071a;
+            --card: #0f0f2a;
+            --card2: #161640;
+            --accent: #f59e0b;
+            --accent2: #ef4444;
+            --neon: #3b82f6;
+            --green: #22c55e;
+            --text: #e2e8f0;
+            --text2: #94a3b8;
+            --glass: rgba(255, 255, 255, 0.04);
+            --border: rgba(255, 255, 255, 0.07);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            --glow: 0 0 20px rgba(59, 130, 246, 0.3);
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            min-height: 100dvh;
+            padding-bottom: 80px;
+            overflow-x: hidden
+        }
+
+        .page {
+            display: none;
+            padding: 16px 16px 24px;
+            max-width: 500px;
+            margin: 0 auto
+        }
+
+        .page.active {
+            display: block
+        }
+
+        /* Bottom Nav */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 10, 30, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: center;
+            gap: 0;
+            z-index: 100;
+            padding: 0;
+            padding-bottom: env(safe-area-inset-bottom)
+        }
+
+        .nav-btn {
+            flex: 1;
+            max-width: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            padding: 10px 0 8px;
+            background: none;
+            border: none;
+            color: var(--text2);
+            font-family: inherit;
+            font-size: .65rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .3s;
+            position: relative
+        }
+
+        .nav-btn .nav-icon {
+            font-size: 1.4rem;
+            transition: .3s
+        }
+
+        .nav-btn.active {
+            color: var(--neon)
+        }
+
+        .nav-btn.active .nav-icon {
+            transform: scale(1.15);
+            filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.5))
+        }
+
+        .nav-btn.active::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 20%;
+            right: 20%;
+            height: 2px;
+            background: var(--neon);
+            border-radius: 0 0 4px 4px
+        }
+
+        /* Countdown */
+        .countdown-hero {
+            background: linear-gradient(135deg, #0c0c30, #1a1050, #0c0c30);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 20px;
+            padding: 20px 16px;
+            text-align: center;
+            margin-bottom: 16px;
+            position: relative;
+            overflow: hidden
+        }
+
+        .countdown-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.12), transparent 70%)
+        }
+
+        .countdown-hero h2 {
+            font-size: .8rem;
+            color: var(--text2);
+            margin-bottom: 4px;
+            letter-spacing: 1px
+        }
+
+        .countdown-hero .urgency {
+            font-size: .75rem;
+            color: var(--accent2);
+            font-weight: 700;
+            margin-top: 8px
+        }
+
+        .cd-grid {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            direction: ltr;
+            position: relative;
+            z-index: 1
+        }
+
+        .cd-box {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(59, 130, 246, 0.15);
+            border-radius: 14px;
+            padding: 10px 6px;
+            min-width: 65px;
+            text-align: center
+        }
+
+        .cd-box .num {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: #818cf8;
+            line-height: 1;
+            font-variant-numeric: tabular-nums
+        }
+
+        .cd-box .lbl {
+            font-size: .6rem;
+            color: var(--text2);
+            margin-top: 2px
+        }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 16px
+        }
+
+        .stat-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 12px 8px;
+            text-align: center;
+            transition: .3s
+        }
+
+        .stat-icon {
+            font-size: 1.4rem;
+            margin-bottom: 2px
+        }
+
+        .stat-val {
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: var(--accent)
+        }
+
+        .stat-label {
+            font-size: .65rem;
+            color: var(--text2)
+        }
+
+        /* Progress */
+        .progress-section {
+            margin-bottom: 14px
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: .78rem;
+            margin-bottom: 5px
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: var(--card2);
+            border-radius: 99px;
+            overflow: hidden;
+            border: 1px solid var(--border)
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--neon), #818cf8, #a855f7);
+            border-radius: 99px;
+            transition: width .6s;
+            position: relative
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+            animation: shimmer 2s infinite
+        }
+
+        @keyframes shimmer {
+            0% {
+                transform: translateX(-100%)
+            }
+
+            100% {
+                transform: translateX(100%)
+            }
+        }
+
+        /* Day Title */
+        .day-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            padding: 0 4px
+        }
+
+        .day-nav-btn {
+            background: var(--card2);
+            border: 1px solid var(--border);
+            color: var(--text);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: .3s;
+        }
+
+        .day-nav-btn:hover {
+            background: var(--accent);
+            color: #000;
+            border-color: var(--accent);
+        }
+
+        .day-nav-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .day-header .day-title {
+            font-size: 1.1rem;
+            font-weight: 900;
+            text-align: center;
+        }
+
+        .day-header .day-title span {
+            color: var(--neon)
+        }
+
+        .day-header .day-date {
+            font-size: .7rem;
+            color: var(--text2);
+            text-align: center;
+        }
+
+        /* Tasks */
+        .task-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            cursor: pointer;
+            transition: .3s;
+            position: relative;
+            overflow: hidden
+        }
+
+        .task-card:active {
+            transform: scale(0.98)
+        }
+
+        .task-card.done {
+            border-color: rgba(34, 197, 94, 0.3);
+            background: rgba(34, 197, 94, 0.04)
+        }
+
+        .task-card.done .task-text {
+            text-decoration: line-through;
+            opacity: .45
+        }
+
+        .task-checkbox {
+            width: 26px;
+            height: 26px;
+            min-width: 26px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: .3s;
+            margin-top: 1px;
+            font-size: .85rem;
+            color: transparent
+        }
+
+        .task-card.done .task-checkbox {
+            background: var(--green);
+            border-color: var(--green);
+            color: #fff
+        }
+
+        .task-subject {
+            font-size: .7rem;
+            font-weight: 700;
+            margin-bottom: 2px
+        }
+
+        .task-subject.phys {
+            color: #818cf8
+        }
+
+        .task-subject.chem {
+            color: #f97316
+        }
+
+        .task-subject.bio {
+            color: #22c55e
+        }
+
+        .task-subject.arab {
+            color: #f59e0b
+        }
+
+        .task-subject.eng {
+            color: #ec4899
+        }
+
+        .task-text {
+            font-size: .82rem;
+            line-height: 1.5;
+            color: var(--text)
+        }
+
+        .day-progress-mini {
+            font-size: .7rem;
+            color: var(--text2);
+            text-align: center;
+            margin-top: 6px;
+            margin-bottom: 10px
+        }
+
+        /* Rest Day */
+        .rest-day {
+            text-align: center;
+            padding: 50px 20px
+        }
+
+        .rest-day .rest-icon {
+            font-size: 3.5rem;
+            margin-bottom: 12px;
+            animation: float 3s ease-in-out infinite
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-12px)
+            }
+        }
+
+        .rest-day h3 {
+            font-size: 1.2rem;
+            color: var(--neon);
+            margin-bottom: 6px
+        }
+
+        .rest-day p {
+            color: var(--text2);
+            font-size: .85rem
+        }
+
+        /* Achievements Page */
+        .achievements-header {
+            text-align: center;
+            margin-bottom: 20px
+        }
+
+        .achievements-header h2 {
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: var(--accent)
+        }
+
+        .achievements-header p {
+            font-size: .75rem;
+            color: var(--text2);
+            margin-top: 2px
+        }
+
+        .ach-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            transition: .3s;
+            position: relative;
+            overflow: hidden
+        }
+
+        .ach-card.locked {
+            opacity: .45;
+            filter: grayscale(0.6)
+        }
+
+        .ach-card.unlocked {
+            border-color: rgba(245, 158, 11, 0.3);
+            box-shadow: 0 0 20px rgba(245, 158, 11, 0.08)
+        }
+
+        .ach-card.unlocked::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.04), transparent);
+            pointer-events: none
+        }
+
+        .ach-icon {
+            font-size: 2.2rem;
+            min-width: 50px;
+            text-align: center;
+            filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.3))
+        }
+
+        .ach-card.locked .ach-icon {
+            filter: grayscale(1) brightness(0.5)
+        }
+
+        .ach-info h4 {
+            font-size: .9rem;
+            font-weight: 700;
+            margin-bottom: 2px
+        }
+
+        .ach-card.unlocked .ach-info h4 {
+            color: var(--accent)
+        }
+
+        .ach-info p {
+            font-size: .72rem;
+            color: var(--text2);
+            line-height: 1.4
+        }
+
+        .ach-badge {
+            position: absolute;
+            left: 12px;
+            top: 12px;
+            font-size: .6rem;
+            padding: 2px 8px;
+            border-radius: 99px;
+            font-weight: 700
+        }
+
+        .ach-card.unlocked .ach-badge {
+            background: rgba(34, 197, 94, 0.15);
+            color: var(--green)
+        }
+
+        .ach-card.locked .ach-badge {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text2)
+        }
+
+        /* Achievement Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px)
+        }
+
+        .modal-overlay.show {
+            display: flex
+        }
+
+        .modal {
+            background: linear-gradient(145deg, #12122a, #1a1050);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            border-radius: 24px;
+            padding: 30px 24px;
+            text-align: center;
+            max-width: 340px;
+            width: 100%;
+            position: relative;
+            animation: modalPop .4s ease;
+            box-shadow: 0 0 60px rgba(245, 158, 11, 0.1)
+        }
+
+        @keyframes modalPop {
+            0% {
+                transform: scale(0.5);
+                opacity: 0
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1
+            }
+        }
+
+        .modal .modal-icon {
+            font-size: 3.5rem;
+            margin-bottom: 8px;
+            animation: bounce 1s ease infinite
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-8px)
+            }
+        }
+
+        .modal h3 {
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: var(--accent);
+            margin-bottom: 6px
+        }
+
+        .modal .modal-desc {
+            font-size: .82rem;
+            color: var(--text2);
+            margin-bottom: 14px;
+            line-height: 1.6
+        }
+
+        .modal .modal-tip {
+            background: rgba(59, 130, 246, 0.08);
+            border: 1px solid rgba(59, 130, 246, 0.15);
+            border-radius: 12px;
+            padding: 12px;
+            font-size: .78rem;
+            color: #93c5fd;
+            line-height: 1.6;
+            margin-bottom: 16px
+        }
+
+        .modal .modal-tip::before {
+            content: '💡 ';
+            font-size: 1rem
+        }
+
+        .modal-close {
+            background: var(--accent);
+            color: #000;
+            border: none;
+            padding: 10px 32px;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: .85rem;
+            font-weight: 700;
+            cursor: pointer
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 90px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: linear-gradient(135deg, #1a1050, #12122a);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            color: var(--text);
+            padding: 12px 24px;
+            border-radius: 14px;
+            font-family: inherit;
+            font-size: .85rem;
+            font-weight: 700;
+            z-index: 150;
+            opacity: 0;
+            transition: all .4s;
+            pointer-events: none;
+            white-space: nowrap;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4)
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0)
+        }
+
+        /* Confetti */
+        .confetti-piece {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            border-radius: 2px;
+            top: -10px;
+            z-index: 250;
+            animation: confettiFall 1.8s ease-out forwards
+        }
+
+        @keyframes confettiFall {
+            0% {
+                opacity: 1;
+                transform: translateY(0) rotate(0deg)
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(100vh) rotate(720deg)
+            }
+        }
+
+        /* Particles for modal */
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            animation: sparkleAnim 1s ease-out forwards
+        }
+
+        @keyframes sparkleAnim {
+            0% {
+                opacity: 1;
+                transform: scale(1) translate(0, 0)
+            }
+
+            100% {
+                opacity: 0;
+                transform: scale(0) translate(var(--tx), var(--ty))
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 4px
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--card2);
+            border-radius: 4px
+        }
+
+        @media(max-width:380px) {
+            .cd-box {
+                min-width: 55px;
+                padding: 8px 4px
+            }
+
+            .cd-box .num {
+                font-size: 1.5rem
+            }
+
+            .stat-val {
+                font-size: 1.2rem
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- PAGE: Tasks -->
+    <div class="page active" id="pageTasks">
+        <div class="countdown-hero">
+            <h2>⏰ العد التنازلي للامتحان</h2>
+            <div class="cd-grid">
+                <div class="cd-box">
+                    <div class="num" id="cdDays">00</div>
+                    <div class="lbl">يوم</div>
+                </div>
+                <div class="cd-box">
+                    <div class="num" id="cdHours">00</div>
+                    <div class="lbl">ساعة</div>
+                </div>
+                <div class="cd-box">
+                    <div class="num" id="cdMins">00</div>
+                    <div class="lbl">دقيقة</div>
+                </div>
+                <div class="cd-box">
+                    <div class="num" id="cdSecs">00</div>
+                    <div class="lbl">ثانية</div>
+                </div>
+            </div>
+            <div class="urgency" id="urgencyText"></div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-icon">🔥</div>
+                <div class="stat-val" id="streakCount">0</div>
+                <div class="stat-label">أيام متتالية</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <div class="stat-val" id="completedDays">0</div>
+                <div class="stat-label">يوم مكتمل</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📚</div>
+                <div class="stat-val" id="totalTasks">0</div>
+                <div class="stat-label">مهمة مُنجزة</div>
+            </div>
+        </div>
+
+        <div class="progress-section">
+            <div class="progress-header"><span>التقدم الكلي</span><span id="progressPercent">0%</span></div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width:0%"></div>
+            </div>
+        </div>
+
+        <div class="day-header">
+            <button class="day-nav-btn" id="prevDayBtn">▶</button>
+            <div>
+                <div class="day-title" id="dayTitle">اليوم <span>1</span></div>
+                <div class="day-date" id="dayDate"></div>
+            </div>
+            <button class="day-nav-btn" id="nextDayBtn">◀</button>
+        </div>
+
+        <div id="tasksContainer"></div>
+        <div class="day-progress-mini" id="dayProgressMini"></div>
+    </div>
+
+    <!-- PAGE: Achievements -->
+    <div class="page" id="pageAchievements">
+        <div class="achievements-header">
+            <h2>🏆 صالة الأوسمة</h2>
+            <p id="achCount">0 / 0 وسام</p>
+        </div>
+        <div id="achievementsContainer"></div>
+    </div>
+
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav">
+        <button class="nav-btn active" data-page="pageTasks"><span class="nav-icon">📋</span>المهام</button>
+        <button class="nav-btn" data-page="pageAchievements"><span class="nav-icon">🏆</span>الإنجازات</button>
+    </nav>
+
+    <!-- Achievement Modal -->
+    <div class="modal-overlay" id="achModal">
+        <div class="modal">
+            <div class="modal-icon" id="modalIcon">🏅</div>
+            <h3 id="modalTitle">إنجاز جديد!</h3>
+            <p class="modal-desc" id="modalDesc"></p>
+            <div class="modal-tip" id="modalTip"></div>
+            <button class="modal-close" id="modalClose">يلا نكمل! 💪</button>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // ===== SCHEDULE DATA =====
+        const SCHEDULE = [
+            { day: 1, w: 1, rest: false, tasks: [{ s: 'فيزياء', t: 'ف1: تيار كهربي وقانون أوم' }, { s: 'كيمياء', t: 'باب 1: مقدمة عناصر انتقالية' }, { s: 'عربي', t: 'نحو: وحدة 1 + أدب: إحياء وبعث' }] },
+            { day: 2, w: 1, rest: false, tasks: [{ s: 'أحياء', t: 'ف1: دعامة في النبات' }, { s: 'فيزياء', t: 'ف1: توصيل المقاومات توالي وتوازي' }, { s: 'إنجليزي', t: 'Unit 1 + قصة آمال عظيمة الفصل 1' }] },
+            { day: 3, w: 1, rest: false, tasks: [{ s: 'كيمياء', t: 'باب 1: الخواص العامة للسلسلة الأولى' }, { s: 'أحياء', t: 'ف1: دعامة في الإنسان' }, { s: 'عربي', t: 'نحو: وحدة 2 + قصة الأيام ج1 ف1-3' }] },
+            { day: 4, w: 1, rest: false, tasks: [{ s: 'فيزياء', t: 'ف1: قانون أوم للدائرة المغلقة' }, { s: 'كيمياء', t: 'باب 1: استخلاص الحديد' }, { s: 'إنجليزي', t: 'Unit 2 + قصة آمال عظيمة الفصل 2' }] },
+            { day: 5, w: 1, rest: false, tasks: [{ s: 'أحياء', t: 'ف1: حركة في النبات والإنسان' }, { s: 'فيزياء', t: 'ف1: قانون كيرشوف الأول' }, { s: 'عربي', t: 'نحو: وحدة 3 + أدب: اتجاه وجداني' }] },
+            { day: 6, w: 1, rest: false, tasks: [{ s: 'كيمياء', t: 'باب 1: خواص الحديد وتفاعلاته - ختام' }, { s: 'أحياء', t: 'ف1: آلية انقباض العضلة - ختام' }, { s: 'إنجليزي', t: 'Unit 3 + قصة آمال عظيمة الفصل 3' }] },
+            { day: 7, w: 1, rest: true, tasks: [] },
+            { day: 8, w: 2, rest: false, tasks: [{ s: 'فيزياء', t: 'ف1: قانون كيرشوف الثاني - ختام' }, { s: 'كيمياء', t: 'باب 2: تحليل وصفي - أنيونات HCl' }, { s: 'عربي', t: 'نحو: وحدة 4 + قصة الأيام ج1 ف4-6' }] },
+            { day: 9, w: 2, rest: false, tasks: [{ s: 'أحياء', t: 'ف2: هرمونات في النبات واكتشافها' }, { s: 'فيزياء', t: 'ف2: تأثير مغناطيسي لسلك' }, { s: 'إنجليزي', t: 'Unit 4 + قصة آمال عظيمة الفصل 4' }] },
+            { day: 10, w: 2, rest: false, tasks: [{ s: 'كيمياء', t: 'باب 2: أنيونات الكبريتيك وكلوريد الباريوم' }, { s: 'أحياء', t: 'ف2: غدة نخامية ودرقية' }, { s: 'عربي', t: 'نحو: وحدة 5 + أدب: مدرسة الديوان' }] },
+            { day: 11, w: 2, rest: false, tasks: [{ s: 'فيزياء', t: 'ف2: تأثير مغناطيسي لملف دائري وحلزوني' }, { s: 'كيمياء', t: 'باب 2: كشف عن الكاتيونات' }, { s: 'إنجليزي', t: 'Unit 5 + قصة آمال عظيمة الفصل 5' }] },
+            { day: 12, w: 2, rest: false, tasks: [{ s: 'أحياء', t: 'ف2: باقي الغدد - ختام' }, { s: 'فيزياء', t: 'ف2: قوة مغناطيسية' }, { s: 'عربي', t: 'نحو: وحدة 6 + قصة الأيام ج1 ف7-9' }] },
+            { day: 13, w: 2, rest: false, tasks: [{ s: 'كيمياء', t: 'باب 2: تحليل كمي - تطاير' }, { s: 'أحياء', t: 'ف3: طرق التكاثر اللاجنسي' }, { s: 'إنجليزي', t: 'Unit 6 + قصة آمال عظيمة الفصل 6' }] },
+            { day: 14, w: 2, rest: true, tasks: [] },
+            { day: 15, w: 3, rest: false, tasks: [{ s: 'فيزياء', t: 'ف2: عزم الازدواج المغناطيسي' }, { s: 'كيمياء', t: 'باب 2: تحليل كمي - معايرة وترسيب - ختام' }, { s: 'عربي', t: 'نحو: وحدة 7 + أدب: مدرسة أبوللو' }] },
+            { day: 16, w: 3, rest: false, tasks: [{ s: 'أحياء', t: 'ف3: تكاثر جنسي وتعاقب أجيال' }, { s: 'فيزياء', t: 'ف2: أجهزة قياس - جلفانومتر وأميتر' }, { s: 'إنجليزي', t: 'Unit 7 + قصة آمال عظيمة الفصل 7' }] },
+            { day: 17, w: 3, rest: false, tasks: [{ s: 'كيمياء', t: 'باب 3: معدل التفاعل الكيميائي' }, { s: 'أحياء', t: 'ف3: تكاثر في النباتات الزهرية' }, { s: 'عربي', t: 'تدريبات نحو + قصة الأيام ج1 ف10-11' }] },
+            { day: 18, w: 3, rest: false, tasks: [{ s: 'فيزياء', t: 'ف2: أجهزة قياس - فولتميتر وأوميتر - ختام' }, { s: 'كيمياء', t: 'باب 3: قاعدة لوشاتيليه' }, { s: 'إنجليزي', t: 'Unit 8 + قصة آمال عظيمة الفصل 8' }] },
+            { day: 19, w: 3, rest: false, tasks: [{ s: 'أحياء', t: 'ف3: إخصاب في النبات وتكوين بذرة' }, { s: 'فيزياء', t: 'ف3: حث كهرومغناطيسي وقانون فاراداي' }, { s: 'عربي', t: 'أدب: مدرسة المهاجر + قراءة متحررة' }] },
+            { day: 20, w: 3, rest: false, tasks: [{ s: 'كيمياء', t: 'باب 3: اتزان أيوني' }, { s: 'أحياء', t: 'ف3: جهاز التكاثر الذكري' }, { s: 'إنجليزي', t: 'Unit 9 + قصة آمال عظيمة الفصل 9' }] },
+            { day: 21, w: 3, rest: true, tasks: [] },
+            { day: 22, w: 4, rest: false, tasks: [{ s: 'فيزياء', t: 'ف3: حث متبادل وذاتي' }, { s: 'كيمياء', t: 'باب 3: تأين الماء وحسابات pH' }, { s: 'عربي', t: 'أدب: مدرسة واقعية + نصوص متحررة' }] },
+            { day: 23, w: 4, rest: false, tasks: [{ s: 'أحياء', t: 'ف3: جهاز التكاثر الأنثوي ودورة الطمث' }, { s: 'فيزياء', t: 'ف3: المولد الكهربي - أساسيات' }, { s: 'إنجليزي', t: 'Unit 10 + قصة آمال عظيمة الفصل 10' }] },
+            { day: 24, w: 4, rest: false, tasks: [{ s: 'كيمياء', t: 'باب 3: تميؤ وحاصل الإذابة - ختام' }, { s: 'أحياء', t: 'ف3: إخصاب وتكوين جنين - ختام' }, { s: 'عربي', t: 'أدب: قصة قصيرة + قصة الأيام ج2 ف1-3' }] },
+            { day: 25, w: 4, rest: false, tasks: [{ s: 'فيزياء', t: 'ف3: الدينامو - أفكار عليا' }, { s: 'كيمياء', t: 'باب 4: خلايا جلفانية' }, { s: 'إنجليزي', t: 'Unit 11 + قصة آمال عظيمة الفصل 11' }] },
+            { day: 26, w: 4, rest: false, tasks: [{ s: 'أحياء', t: 'ف4: مناعة في النبات' }, { s: 'فيزياء', t: 'ف3: محول كهربي' }, { s: 'عربي', t: 'أدب: رواية + نصوص متحررة' }] },
+            { day: 27, w: 4, rest: false, tasks: [{ s: 'كيمياء', t: 'باب 4: إنتاج طاقة وبطاريات' }, { s: 'أحياء', t: 'ف4: مناعة في الإنسان - أعضاء' }, { s: 'إنجليزي', t: 'Unit 12 + قصة آمال عظيمة الفصل 12 - ختام' }] },
+            { day: 28, w: 4, rest: true, tasks: [] },
+            { day: 29, w: 5, rest: false, tasks: [{ s: 'فيزياء', t: 'ف3: محرك كهربي - ختام' }, { s: 'كيمياء', t: 'باب 4: تآكل المعادن والصدأ' }, { s: 'عربي', t: 'أدب: مسرحية + قصة الأيام ج2 ف4-6' }] },
+            { day: 30, w: 5, rest: false, tasks: [{ s: 'أحياء', t: 'ف4: خلايا مناعية وأجسام مضادة' }, { s: 'فيزياء', t: 'ف4: دوائر تيار متردد - مقاومة وملف' }, { s: 'إنجليزي', t: 'مهارات كتابة المقال 1' }] },
+            { day: 31, w: 5, rest: false, tasks: [{ s: 'كيمياء', t: 'باب 4: خلايا إلكتروليتية' }, { s: 'أحياء', t: 'ف4: آلية عمل الجهاز المناعي - ختام' }, { s: 'عربي', t: 'قصة الأيام ج2 ف7-9 + بلاغة' }] },
+            { day: 32, w: 5, rest: false, tasks: [{ s: 'فيزياء', t: 'ف4: دوائر المكثف والمعاوقة RLC' }, { s: 'كيمياء', t: 'باب 4: قوانين فاراداي' }, { s: 'إنجليزي', t: 'مهارات كتابة وترقيم' }] },
+            { day: 33, w: 5, rest: false, tasks: [{ s: 'أحياء', t: 'ف5: جهود العلماء لاكتشاف DNA' }, { s: 'فيزياء', t: 'ف4: دائرة مهتزة ورنين - ختام' }, { s: 'عربي', t: 'قصة الأيام ج2 ف10-11 - ختام + تدريب بلاغة' }] },
+            { day: 34, w: 5, rest: false, tasks: [{ s: 'كيمياء', t: 'باب 4: تطبيقات تحليل كهربي - ختام' }, { s: 'أحياء', t: 'ف5: تركيب DNA وتضاعفه' }, { s: 'إنجليزي', t: 'تدريب على الترجمة' }] },
+            { day: 35, w: 5, rest: true, tasks: [] },
+            { day: 36, w: 6, rest: false, tasks: [{ s: 'فيزياء', t: 'حديثة ف5: إشعاع الجسم الأسود' }, { s: 'كيمياء', t: 'عضوية: مقدمة ومشابهة جزيئية' }, { s: 'عربي', t: 'مراجعة نحو شاملة 1' }] },
+            { day: 37, w: 6, rest: false, tasks: [{ s: 'أحياء', t: 'ف5: DNA في الحقيقيات والطفرات - ختام' }, { s: 'فيزياء', t: 'حديثة ف5: ظاهرة كومتون والمجهر - ختام' }, { s: 'إنجليزي', t: 'تدريب ترجمة وقطع' }] },
+            { day: 38, w: 6, rest: false, tasks: [{ s: 'كيمياء', t: 'عضوية: ألكانات وميثان' }, { s: 'أحياء', t: 'ف6: تركيب RNA وأنواعه' }, { s: 'عربي', t: 'مراجعة نحو شاملة 2' }] },
+            { day: 39, w: 6, rest: false, tasks: [{ s: 'فيزياء', t: 'حديثة ف6: أطياف ذرية ج1' }, { s: 'كيمياء', t: 'عضوية: ألكينات' }, { s: 'إنجليزي', t: 'استراتيجيات حل قطع الفهم' }] },
+            { day: 40, w: 6, rest: false, tasks: [{ s: 'أحياء', t: 'ف6: تخليق البروتين' }, { s: 'فيزياء', t: 'حديثة ف6: أشعة سينية - ختام' }, { s: 'عربي', t: 'مراجعة أدب شاملة' }] },
+            { day: 41, w: 6, rest: false, tasks: [{ s: 'كيمياء', t: 'عضوية: ألكاينات' }, { s: 'أحياء', t: 'ف6: هندسة وراثية - ختام منهج الأحياء الأساسي' }, { s: 'إنجليزي', t: 'تدريب عملي على قطع الفهم' }] },
+            { day: 42, w: 6, rest: true, tasks: [] },
+            { day: 43, w: 7, rest: false, tasks: [{ s: 'فيزياء', t: 'حديثة ف7: ليزر' }, { s: 'كيمياء', t: 'عضوية: هيدروكربونات حلقية' }, { s: 'عربي', t: 'مراجعة فنون النثر' }] },
+            { day: 44, w: 7, rest: false, tasks: [{ s: 'أحياء', t: 'علوم أرض: علم الجيولوجيا ومكونات الأرض' }, { s: 'فيزياء', t: 'حديثة ف7: تطبيقات الليزر - ختام' }, { s: 'إنجليزي', t: 'مراجعة جرامر وحدات 1-6' }] },
+            { day: 45, w: 7, rest: false, tasks: [{ s: 'كيمياء', t: 'عضوية: بنزين عطري وتفاعلاته' }, { s: 'أحياء', t: 'علوم أرض: معادن وخواصها' }, { s: 'عربي', t: 'قراءة متحررة' }] },
+            { day: 46, w: 7, rest: false, tasks: [{ s: 'فيزياء', t: 'حديثة ف8: أشباه موصلات' }, { s: 'كيمياء', t: 'عضوية: كحولات' }, { s: 'إنجليزي', t: 'مراجعة جرامر وحدات 7-12' }] },
+            { day: 47, w: 7, rest: false, tasks: [{ s: 'أحياء', t: 'علوم أرض: صخور نارية ورسوبية' }, { s: 'فيزياء', t: 'حديثة ف8: وصلة ثنائية' }, { s: 'عربي', t: 'نصوص متحررة' }] },
+            { day: 48, w: 7, rest: false, tasks: [{ s: 'كيمياء', t: 'عضوية: فينولات' }, { s: 'أحياء', t: 'علوم أرض: صخور متحولة ودورة الصخور' }, { s: 'إنجليزي', t: 'مراجعة كلمات شاملة' }] },
+            { day: 49, w: 7, rest: true, tasks: [] },
+            { day: 50, w: 8, rest: false, tasks: [{ s: 'فيزياء', t: 'حديثة ف8: ترانزستور' }, { s: 'كيمياء', t: 'عضوية: أحماض كربوكسيلية' }, { s: 'عربي', t: 'تطبيقات بلاغة وتذوق' }] },
+            { day: 51, w: 8, rest: false, tasks: [{ s: 'أحياء', t: 'علوم بيئة: مفاهيم البيئة والنظام الإيكولوجي' }, { s: 'فيزياء', t: 'حديثة ف8: بوابات منطقية - ختام الفيزياء' }, { s: 'إنجليزي', t: 'حل اختبار شامل' }] },
+            { day: 52, w: 8, rest: false, tasks: [{ s: 'كيمياء', t: 'عضوية: إسترات - ختام الكيمياء' }, { s: 'أحياء', t: 'علوم بيئة: استنزاف الموارد - ختام الأحياء' }, { s: 'عربي', t: 'حل اختبار شامل' }] }
+        ];
+
+        const START_DATE = new Date(2026, 2, 9); // March 9, 2026
+        const END_DATE = new Date(2026, 4, 1);   // May 1, 2026
+        const STORAGE_KEY = 'study90_v2';
+
+        // Motivational toasts
+        const TOASTS = [
+            "وحش! استمر 🔥", "خطوة أقرب لحلمك 🎯", "الكسل للضعفاء فقط! 💪", "ماشاء الله عليك 🌟",
+            "كده كده! المجد قريب 🏆", "أنت أقوى مما تتخيل 💎", "لسه فاضل شوية وتوصل 🚀",
+            "كل مهمة بتقربك من الـ 90% 📈", "ربنا يوفقك يا بطل ❤️", "مفيش مستحيل! كمّل 🔥",
+            "عايز الـ 90%؟ ده الطريق! 🛤️", "أسطورة! ما تقفش 👑", "كل خطوة بتفرق 📚",
+            "أنت على الطريق الصح ✅", "الامتحان هيبقى سهل عليك 😎", "ده مستوى تاني من الجدية 🎖️"
+        ];
+
+        // Achievements
+        const ACHIEVEMENTS = [
+            {
+                id: 'first_task', icon: '🌟', name: 'البداية الذهبية', desc: 'أكملت أول مهمة دراسية', cond: d => d.totalDone >= 1,
+                tip: 'أول خطوة هي الأصعب دايماً. كل رحلة ألف ميل تبدأ بخطوة واحدة. أنت بدأت!'
+            },
+            {
+                id: 'first_day', icon: '📅', name: 'يوم كامل', desc: 'أكملت كل مهام يوم واحد', cond: d => d.completedDays >= 1,
+                tip: 'الاستمرار هو مفتاح النجاح. عقلك بيتعلم أحسن لما بيلاقي نمط ثابت كل يوم.'
+            },
+            {
+                id: 'streak_3', icon: '🔥', name: 'شعلة ثلاثية', desc: '3 أيام متتالية بدون توقف', cond: d => d.streak >= 3,
+                tip: 'بعد 3 أيام متتالية، عقلك بيبدأ يتعود. سيكولوجياً، العادة بتتكون من التكرار!'
+            },
+            {
+                id: 'week_done', icon: '🗓️', name: 'بطل الأسبوع', desc: 'أكملت أسبوع كامل من الدراسة', cond: d => d.completedDays >= 6,
+                tip: 'أسبوع كامل! المراجعة الدورية بتثبت المعلومات 3 أضعاف القراءة مرة واحدة.'
+            },
+            {
+                id: 'streak_7', icon: '💎', name: 'الماسة السباعية', desc: '7 أيام متتالية!', cond: d => d.streak >= 7,
+                tip: '7 أيام يعني إن الدراسة بقت عادة. العلم بيقول: العادة بتحتاج 21 يوم بس أنت في الطريق!'
+            },
+            {
+                id: 'half_tasks', icon: '⚡', name: 'نصف المعركة', desc: 'أنجزت نصف المهام الكلية', cond: d => d.totalDone >= d.totalAll / 2,
+                tip: 'أنت في النص! تأثير "تكلفة الغرق" هيخليك تكمل لأنك استثمرت كتير. استغله!'
+            },
+            {
+                id: 'two_weeks', icon: '🏅', name: 'محارب الأسبوعين', desc: 'أكملت 12 يوم دراسي', cond: d => d.completedDays >= 12,
+                tip: 'أسبوعين من العمل الجاد. ذاكرتك طويلة المدى بتتشكل الآن. استمر!'
+            },
+            {
+                id: 'streak_14', icon: '👑', name: 'ملك الانضباط', desc: '14 يوم متتالي بدون كسر!', cond: d => d.streak >= 14,
+                tip: '14 يوم متواصل = عادة راسخة. أنت الآن في الـ Top 5% من الطلبة في الالتزام!'
+            },
+            {
+                id: 'thirty_days', icon: '🎖️', name: 'قاهر الشهر', desc: 'أكملت 25 يوم دراسي', cond: d => d.completedDays >= 25,
+                tip: 'شهر كامل من الكفاح. مستوى الكورتيزول عندك أقل الآن = توتر أقل في الامتحان.'
+            },
+            {
+                id: 'almost', icon: '🔮', name: 'على أبواب النصر', desc: 'أكملت 40 يوم دراسي', cond: d => d.completedDays >= 40,
+                tip: '90% من الخطة! الدراسات بتقول إن الطالب اللي بيكمل أكتر من 80% من خطته بيجيب أعلى من هدفه.'
+            },
+            {
+                id: 'legend', icon: '🏆', name: 'الأسطورة', desc: 'أنجزت كل المهام - أنت بطل!', cond: d => d.totalDone >= d.totalAll,
+                tip: 'أنت أنجزت المستحيل! دخلت الامتحان وأنت مطمن. ربنا يوفقك ويجعل تعبك في ميزان حسناتك ❤️'
+            }
+        ];
+
+        // ===== STATE MANAGEMENT =====
+        function getState() {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return null;
+            try { return JSON.parse(raw) } catch (e) { return null }
+        }
+        function initState() {
+            const existing = getState();
+            if (existing && existing.tasks) {
+                // Return existing state, but ensure currentDay is set if it was missing
+                return existing;
+            }
+            // Fresh start - all zeros
+            const tasks = {};
+            SCHEDULE.forEach(day => {
+                if (!day.rest) day.tasks.forEach((_, i) => { tasks[day.day + '_' + i] = false });
+            });
+            const state = { tasks, earnedAch: [], streak: 0, lastCompletedDate: null, currentDay: null };
+            saveState(state);
+            return state;
+        }
+        function saveState(s) { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)) }
+
+        let state = initState();
+
+        // ===== COMPUTED STATS =====
+        function getStats() {
+            let totalDone = 0, totalAll = 0, completedDays = 0;
+            SCHEDULE.forEach(day => {
+                if (day.rest) return;
+                let dayDone = 0;
+                day.tasks.forEach((_, i) => {
+                    totalAll++;
+                    if (state.tasks[day.day + '_' + i]) { totalDone++; dayDone++ }
+                });
+                if (dayDone === day.tasks.length) completedDays++;
+            });
+            return { totalDone, totalAll, completedDays, streak: state.streak || 0 };
+        }
+
+        // ===== CURRENT DAY (auto-detect from date or storage) =====
+        function getCurrentDayIndex() {
+            if (state.currentDay !== undefined && state.currentDay !== null) {
+                return state.currentDay;
+            }
+            const now = new Date();
+            const diff = Math.floor((now - START_DATE) / (1000 * 60 * 60 * 24));
+            if (diff < 0) return 0;
+            if (diff >= 52) return 51;
+            return diff;
+        }
+        let currentDayIndex = getCurrentDayIndex();
+
+        function changeDay(delta) {
+            const newIndex = currentDayIndex + delta;
+            if (newIndex >= 0 && newIndex <= 51) {
+                currentDayIndex = newIndex;
+                state.currentDay = currentDayIndex;
+                saveState(state);
+                renderTasks();
+            }
+        }
+
+        // ===== COUNTDOWN =====
+        function updateCountdown() {
+            const now = new Date();
+            const diff = END_DATE - now;
+            if (diff <= 0) {
+                document.getElementById('cdDays').textContent = '00';
+                document.getElementById('cdHours').textContent = '00';
+                document.getElementById('cdMins').textContent = '00';
+                document.getElementById('cdSecs').textContent = '00';
+                document.getElementById('urgencyText').textContent = '⚠️ وقت الامتحان حان!';
+                return;
+            }
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((diff % (1000 * 60)) / 1000);
+            document.getElementById('cdDays').textContent = String(d).padStart(2, '0');
+            document.getElementById('cdHours').textContent = String(h).padStart(2, '0');
+            document.getElementById('cdMins').textContent = String(m).padStart(2, '0');
+            document.getElementById('cdSecs').textContent = String(s).padStart(2, '0');
+            if (d <= 7) document.getElementById('urgencyText').textContent = '⚠️ أسبوع واحد فقط! كل ثانية بتفرق!';
+            else if (d <= 14) document.getElementById('urgencyText').textContent = '🔴 أسبوعين فقط متبقيين... ركّز!';
+            else if (d <= 30) document.getElementById('urgencyText').textContent = '⏳ الوقت بيجري... لا تضيع دقيقة!';
+            else document.getElementById('urgencyText').textContent = '💪 عندك وقت كويس، لكن ابدأ دلوقتي!';
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // ===== RENDER =====
+        function getSubjectClass(s) {
+            if (s.includes('فيزياء')) return 'phys'; if (s.includes('كيمياء')) return 'chem';
+            if (s.includes('أحياء')) return 'bio'; if (s.includes('عربي')) return 'arab';
+            if (s.includes('إنجليزي')) return 'eng'; return '';
+        }
+
+        function getDayDate(dayIndex) {
+            const d = new Date(START_DATE);
+            d.setDate(d.getDate() + dayIndex);
+            return d.toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' });
+        }
+
+        function renderTasks() {
+            const day = SCHEDULE[currentDayIndex];
+            document.getElementById('dayTitle').innerHTML = 'اليوم <span>' + day.day + '</span> — الأسبوع ' + day.w;
+            document.getElementById('dayDate').textContent = getDayDate(currentDayIndex);
+            const container = document.getElementById('tasksContainer');
+            container.innerHTML = '';
+            if (day.rest) {
+                container.innerHTML = '<div class="rest-day"><div class="rest-icon">😴</div><h3>يوم راحة واستشفاء</h3><p>استرخي، راجع اللي فات بسرعة، ونام كويس.<br>جسمك وعقلك محتاجين يرتاحوا عشان يكملوا!</p></div>';
+                document.getElementById('dayProgressMini').textContent = '';
+                return;
+            }
+            let doneCnt = 0;
+            day.tasks.forEach((task, i) => {
+                const key = day.day + '_' + i;
+                const isDone = !!state.tasks[key];
+                if (isDone) doneCnt++;
+                const card = document.createElement('div');
+                card.className = 'task-card' + (isDone ? ' done' : '');
+                card.innerHTML = '<div class="task-checkbox">' + (isDone ? '✓' : '') + '</div><div><div class="task-subject ' + getSubjectClass(task.s) + '">' + task.s + '</div><div class="task-text">' + task.t + '</div></div>';
+                card.onclick = () => toggleTask(day.day, i);
+                container.appendChild(card);
+            });
+            document.getElementById('dayProgressMini').textContent = doneCnt + ' / ' + day.tasks.length + ' مهام مكتملة';
+
+            // Update nav buttons
+            const prevBtn = document.getElementById('prevDayBtn');
+            const nextBtn = document.getElementById('nextDayBtn');
+            if (prevBtn) prevBtn.disabled = currentDayIndex === 0;
+            if (nextBtn) nextBtn.disabled = currentDayIndex === 51;
+        }
+
+        function updateStats() {
+            const st = getStats();
+            document.getElementById('streakCount').textContent = st.streak;
+            document.getElementById('completedDays').textContent = st.completedDays;
+            document.getElementById('totalTasks').textContent = st.totalDone;
+            const pct = st.totalAll ? Math.round((st.totalDone / st.totalAll) * 100) : 0;
+            document.getElementById('progressPercent').textContent = pct + '%';
+            document.getElementById('progressFill').style.width = pct + '%';
+        }
+
+        // ===== TOGGLE TASK =====
+        function toggleTask(dayNum, taskIdx) {
+            const key = dayNum + '_' + taskIdx;
+            const wasDone = !!state.tasks[key];
+            state.tasks[key] = !wasDone;
+            if (!wasDone) {
+                showToast(TOASTS[Math.floor(Math.random() * TOASTS.length)]);
+                updateStreak(dayNum);
+            }
+            saveState(state);
+            renderTasks();
+            updateStats();
+            checkAchievements();
+        }
+
+        function updateStreak(dayNum) {
+            const today = new Date().toDateString();
+            // Check if all tasks for this day are done
+            const day = SCHEDULE.find(d => d.day === dayNum);
+            if (!day || day.rest) return;
+            const allDone = day.tasks.every((_, i) => state.tasks[dayNum + '_' + i]);
+            if (allDone) {
+                if (state.lastCompletedDate === today) { return }
+                const yesterday = new Date(); yesterday.setDate(yesterday.getDate() - 1);
+                if (state.lastCompletedDate === yesterday.toDateString() || !state.lastCompletedDate) {
+                    state.streak = (state.streak || 0) + 1;
+                } else {
+                    state.streak = 1;
+                }
+                state.lastCompletedDate = today;
+            }
+        }
+
+        // ===== TOAST =====
+        let toastTimeout;
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => t.classList.remove('show'), 2500);
+        }
+
+        // ===== ACHIEVEMENTS =====
+        function checkAchievements() {
+            const st = getStats();
+            const data = { ...st, totalAll: st.totalAll };
+
+            // Check if any earned achievements are no longer valid
+            let changed = false;
+            state.earnedAch = state.earnedAch.filter(achId => {
+                const achDef = ACHIEVEMENTS.find(a => a.id === achId);
+                if (achDef && !achDef.cond(data)) {
+                    changed = true;
+                    return false; // Revoke achievement
+                }
+                return true;
+            });
+
+            ACHIEVEMENTS.forEach(ach => {
+                if (state.earnedAch.includes(ach.id)) return;
+                if (ach.cond(data)) {
+                    state.earnedAch.push(ach.id);
+                    changed = true;
+                    showAchievementModal(ach);
+                }
+            });
+
+            if (changed) {
+                saveState(state);
+                renderAchievements();
+            }
+        }
+
+        function showAchievementModal(ach) {
+            document.getElementById('modalIcon').textContent = ach.icon;
+            document.getElementById('modalTitle').textContent = ach.name;
+            document.getElementById('modalDesc').textContent = ach.desc;
+            document.getElementById('modalTip').textContent = ach.tip;
+            document.getElementById('achModal').classList.add('show');
+            launchConfetti();
+            renderAchievements();
+        }
+        document.getElementById('modalClose').onclick = () => {
+            document.getElementById('achModal').classList.remove('show');
+        };
+        document.getElementById('achModal').onclick = (e) => {
+            if (e.target === document.getElementById('achModal'))
+                document.getElementById('achModal').classList.remove('show');
+        };
+
+        function renderAchievements() {
+            const container = document.getElementById('achievementsContainer');
+            container.innerHTML = '';
+            let earned = 0;
+            ACHIEVEMENTS.forEach(ach => {
+                const unlocked = state.earnedAch.includes(ach.id);
+                if (unlocked) earned++;
+                const card = document.createElement('div');
+                card.className = 'ach-card ' + (unlocked ? 'unlocked' : 'locked');
+                card.innerHTML = '<div class="ach-icon">' + ach.icon + '</div><div class="ach-info"><h4>' + ach.name + '</h4><p>' + ach.desc + '</p></div><div class="ach-badge">' + (unlocked ? '✅ مفتوح' : '🔒 مغلق') + '</div>';
+                container.appendChild(card);
+            });
+            document.getElementById('achCount').textContent = earned + ' / ' + ACHIEVEMENTS.length + ' وسام';
+        }
+
+        // ===== CONFETTI =====
+        function launchConfetti() {
+            const colors = ['#f59e0b', '#ef4444', '#3b82f6', '#22c55e', '#a855f7', '#ec4899'];
+            for (let i = 0; i < 40; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                piece.style.left = Math.random() * 100 + '%';
+                piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+                piece.style.animationDelay = Math.random() * 0.5 + 's';
+                piece.style.animationDuration = (1.2 + Math.random() * 0.8) + 's';
+                document.body.appendChild(piece);
+                setTimeout(() => piece.remove(), 2500);
+            }
+        }
+
+        // ===== NAVIGATION =====
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.onclick = () => {
+                document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+                document.getElementById(btn.dataset.page).classList.add('active');
+                if (btn.dataset.page === 'pageAchievements') renderAchievements();
+            };
+        });
+
+        // ===== BUTTON & SWIPE DAYS =====
+        const prevBtn = document.getElementById('prevDayBtn');
+        const nextBtn = document.getElementById('nextDayBtn');
+        if (prevBtn) prevBtn.onclick = () => changeDay(-1);
+        if (nextBtn) nextBtn.onclick = () => changeDay(1);
+
+        let touchStartX = 0;
+        document.getElementById('pageTasks').addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX }, { passive: true });
+        document.getElementById('pageTasks').addEventListener('touchend', e => {
+            const diff = e.changedTouches[0].screenX - touchStartX;
+            if (Math.abs(diff) > 60) {
+                if (diff > 0 && currentDayIndex > 0) { changeDay(-1); }
+                else if (diff < 0 && currentDayIndex < 51) { changeDay(1); }
+            }
+        }, { passive: true });
+
+        // ===== INIT =====
+        renderTasks();
+        updateStats();
+        renderAchievements();
+    </script>
+</body>
+
+</html>
